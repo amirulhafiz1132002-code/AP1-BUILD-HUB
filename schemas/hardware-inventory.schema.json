@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AMRHZ Hardware Inventory",
+  "description": "Evidence-oriented inventory of physical hardware components.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "inventory_id",
+    "record_state",
+    "items"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "inventory_id": {
+      "type": "string",
+      "pattern": "^AMRHZ-HW-[A-Z0-9-]+$"
+    },
+    "record_state": {
+      "enum": [
+        "DRAFT",
+        "ACTIVE",
+        "ARCHIVED"
+      ]
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/component"
+      }
+    }
+  },
+  "$defs": {
+    "component": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "component_id",
+        "category",
+        "name",
+        "manufacturer",
+        "model",
+        "quantity",
+        "procurement_state",
+        "installation_state",
+        "compatibility_state",
+        "functional_verification_state",
+        "evidence_refs",
+        "specifications"
+      ],
+      "properties": {
+        "component_id": {
+          "type": "string",
+          "pattern": "^HW-[A-Z0-9-]+$"
+        },
+        "category": {
+          "enum": [
+            "CPU",
+            "GPU",
+            "MOTHERBOARD",
+            "RAM",
+            "STORAGE",
+            "PSU",
+            "CASE",
+            "COOLING",
+            "DISPLAY",
+            "NETWORK",
+            "PERIPHERAL",
+            "OTHER"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "manufacturer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "model": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "quantity": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "procurement_state": {
+          "enum": [
+            "PLANNED",
+            "ORDERED",
+            "SHIPPED",
+            "RECEIVED",
+            "NOT_APPLICABLE",
+            "UNKNOWN"
+          ]
+        },
+        "installation_state": {
+          "enum": [
+            "NOT_INSTALLED",
+            "INSTALLED",
+            "NOT_APPLICABLE",
+            "UNKNOWN"
+          ]
+        },
+        "compatibility_state": {
+          "enum": [
+            "NOT_ASSESSED",
+            "COMPATIBLE",
+            "INCOMPATIBLE",
+            "CONDITIONAL",
+            "UNKNOWN"
+          ]
+        },
+        "functional_verification_state": {
+          "enum": [
+            "NOT_TESTED",
+            "PASSED",
+            "FAILED",
+            "BLOCKED",
+            "UNKNOWN"
+          ]
+        },
+        "serial_reference": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "procurement_record_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "specifications": {
+          "type": "object"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
